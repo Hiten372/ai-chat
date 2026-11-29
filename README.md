@@ -172,7 +172,7 @@ Authorization: Bearer <your_jwt_token>
 
 ## Author
 
-**Riten Prasad**
+**Hiten Prasad**
 
 - GitHub: [Your GitHub Profile](https://github.com/Hiten372)
 - LinkedIn: [Your LinkedIn Profile](https://www.linkedin.com/in/hitenprasad/)

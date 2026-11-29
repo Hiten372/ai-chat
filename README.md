@@ -174,8 +174,8 @@ Authorization: Bearer <your_jwt_token>
 
 **Riten Prasad**
 
-- GitHub: [Your GitHub Profile](https://github.com/YOUR_USERNAME)
-- LinkedIn: [Your LinkedIn Profile](https://www.linkedin.com/)
+- GitHub: [Your GitHub Profile](https://github.com/Hiten372)
+- LinkedIn: [Your LinkedIn Profile](https://www.linkedin.com/in/hitenprasad/)
 
 ---
 

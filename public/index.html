@@ -7,33 +7,57 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="container">
-      <header>
-        <h1>💬 AI Chat</h1>
-        <p class="subtitle">Chat with advanced AI assistant</p>
-        <button id="clearChat">Clear Chat</button>
-      </header>
+    <div class="app-layout">
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <h2>💬 Chats</h2>
+          <button id="newChatBtn" class="new-chat-btn">+ New</button>
+        </div>
+        <div class="chat-list" id="chatList">
+          <!-- Chat items loaded dynamically -->
+        </div>
+        <div class="sidebar-footer">
+          <div class="user-info" id="userInfo">
+            <span class="user-avatar-small" id="userAvatar">U</span>
+            <span class="user-name" id="userName">User</span>
+          </div>
+          <button id="logoutBtn" class="logout-btn">Logout</button>
+        </div>
+      </aside>
 
-      <div class="chat-container">
-        <div class="chat-messages" id="chatMessages">
-          <div class="message">
-            <div class="avatar">AI</div>
-            <div class="message-content">
-              Hello! I'm your AI assistant. How can I help you today?
+      <!-- Main chat area -->
+      <div class="main-area">
+        <header>
+          <button id="toggleSidebar" class="toggle-sidebar-btn">☰</button>
+          <div>
+            <h1 id="chatTitle">AI Chat</h1>
+            <p class="subtitle">Chat with advanced AI assistant</p>
+          </div>
+          <button id="clearChat">Delete Chat</button>
+        </header>
+
+        <div class="chat-container">
+          <div class="chat-messages" id="chatMessages">
+            <div class="message">
+              <div class="avatar">AI</div>
+              <div class="message-content">
+                Hello! I'm your AI assistant. How can I help you today?
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="input-container">
-          <form class="input-form" id="chatForm">
-            <textarea
-              id="userInput"
-              placeholder="Type your message here..."
-              rows="1"
-              required
-            ></textarea>
-            <button type="submit" id="sendButton">Send</button>
-          </form>
+          <div class="input-container">
+            <form class="input-form" id="chatForm">
+              <textarea
+                id="userInput"
+                placeholder="Type your message here..."
+                rows="1"
+                required
+              ></textarea>
+              <button type="submit" id="sendButton">Send</button>
+            </form>
+          </div>
         </div>
       </div>
     </div>

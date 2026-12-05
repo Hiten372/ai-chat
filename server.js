@@ -1,4 +1,5 @@
 import express from "express";
+import connectDB from "./config/db.js";
 import cors from "cors";
 import dotenv from "dotenv";
 import path from "path";
@@ -18,11 +19,19 @@ const app = express();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Connect to MongoDB
-mongoose
-  .connect(process.env.MONGODB_URI)
-  .then(() => console.log("✅ Connected to MongoDB"))
-  .catch((err) => console.error("❌ MongoDB connection error:", err));
+// Ensure MongoDB is connected before handling API requests
+app.use("/api", async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    console.error("Database connection error:", error.message);
+
+    res.status(503).json({
+      error: "Database connection failed. Please try again later.",
+    });
+  }
+});
 
 app.use(cors());
 app.use(express.json());
@@ -83,7 +92,7 @@ app.post("/api/chat", authMiddleware, async (req, res) => {
             },
           ],
         }),
-      }
+      },
     );
 
     const data = await response.json();
